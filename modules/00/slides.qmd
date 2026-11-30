@@ -162,7 +162,7 @@ logo: ../../theme/logos/DigiPen_RGB_Red.png
 ## Need help?
 
 - Office Hours
-  - Wednesdays 1pm - 5pm (By appointment only)
+  - Wednesdays 1pm - 5pm (By appointment)
 - Teams (CS393/593 combined channel)
   - Primary mechanism for updates, ask questions, request office hours, etc.
 
