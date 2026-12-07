@@ -67,3 +67,24 @@ website:
                 href: modules/01/notebooks/GPT-2.ipynb
           - text: "Assignment"
             href: modules/01/assignment.qmd
+      - section: "**Module 2:** Exploring Hosted LLMs"
+        contents:
+          - text: "Slides"
+            href: modules/02/slides.qmd
+            target: blank
+          - text: "Resources"
+            href: modules/02/resources.qmd
+          - section: "Notebooks (Codetto)"
+            contents:
+              - text: "Completion vs. Instruction Tuned"
+                href: https://codetto.app/explore?open=BD151521-CBA9-4BB5-B37B-A7271FAEC172
+              - text: "Chat Completions (OpenAI)"
+                href: https://codetto.app/explore?open=8E6658F0-ABA8-436E-8CC7-72C8DD43685C
+              - text: "Chat Completions (OpenRouter)"
+                href: https://codetto.app/explore?open=8E6658F0-ABA8-436E-8CC7-72C8DD43685C
+              - text: "Token Streaming"
+                href: https://codetto.app/explore?open=8E6658F0-ABA8-436E-8CC7-72C8DD43685C
+              - text: "Structured Outputs"
+                href: https://codetto.app/explore?open=AF3F7DEA-9793-4D13-9D82-F23713CC948A
+          - text: "Assignment"
+            href: modules/02/assignment.qmd
