@@ -6,7 +6,7 @@ project:
     - "*.ipynb"
     - "!LICENSE.md"
   preview:
-    port: 8000
+    port: 8393
     browser: false
 format:
   html:
@@ -37,6 +37,10 @@ website:
             target: blank
           - text: "Rubric (Weekly Assignments)"
             href: modules/00/weekly-rubric.qmd
+          - text: "Rubric (Final Project CS-393)"
+            href: modules/00/final-rubric-393.qmd
+          - text: "Rubric (Final Project CS-593)"
+            href: modules/00/final-rubric-593.qmd
       - section: "**Module 1:** Foundations of Generative AI"
         contents:
           - text: "Slides"

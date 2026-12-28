@@ -1,0 +1,38 @@
+---
+title: "Rubric (Final Project CS-393)"
+format: html
+execute:
+  enabled: false
+---
+
+## Application and Usage of Coding Agent(s) (20%)
+
+Effective use of coding agent(s) through decomposition of tasks, providing sufficient context/specs, and creating and managing a disciplined lifecycle. Submission of agent transcripts that demonstrate managing context, managing hallucination risk, and steering the coding agent correctly when off track.
+
+| 4% | 8% | 12% | 16% | 20% |
+|---|---|---|---|---|
+| Coding agent used with large, vague prompts and little or no task decomposition, context, or specs. No discernible lifecycle. Transcripts are missing or show agent output accepted without review. | Some task decomposition, but context and specs are often insufficient. Lifecycle is ad hoc. Transcripts are incomplete or show limited awareness of context management, hallucinations, or when the agent is off track. | Tasks are reasonably decomposed with adequate context and basic specs. A lifecycle is evident but inconsistently followed. Transcripts show some context management and correction of the agent, although issues are sometimes caught late or missed. | Tasks are well decomposed with clear specs and sufficient context. A disciplined lifecycle is followed throughout most of the project. Complete transcripts demonstrate effective context management, verification of agent output, and correct steering when off track. | Exceptional decomposition with precise, well-maintained specs and carefully curated context. A disciplined lifecycle is followed and refined throughout the project. Complete transcripts demonstrate proactive context management, systematic mitigation of hallucination risk, and early, decisive steering of the agent. |
+
+## SDLC Integration (10%)
+
+Incorporation of coding agent(s) into real software engineering workflows. Demonstrated interaction of coding agents beyond IDE plug-ins and application of correct security controls and safeguards.
+
+| 2% | 4% | 6% | 8% | 10% |
+|---|---|---|---|---|
+| Coding agent used only for isolated code generation with no connection to a software engineering workflow. No security controls or safeguards considered. | Limited workflow integration, with usage mostly confined to an IDE plug-in. Security controls are minimal or incorrectly applied. | Coding agent incorporated into some workflow stages (e.g., version control, testing), with at least one interaction beyond an IDE plug-in. Basic security controls in place, but with gaps. | Coding agent effectively incorporated into multiple workflow stages (e.g., testing, code review, CI/CD), with clear interaction beyond IDE plug-ins. Appropriate security controls and safeguards correctly applied. | Coding agent seamlessly integrated across the software development lifecycle, with sophisticated use well beyond IDE plug-ins. Comprehensive security controls and safeguards (e.g., least privilege, sandboxing, secrets handling, human approval) are correctly applied and well justified. |
+
+## Functionality (10%)
+
+The resulting project (created by the coding agent) should be fully working with components functioning as intended.
+
+| 2% | 4% | 6% | 8% | 10% |
+|---|---|---|---|---|
+| Project is largely non-functional. Major bugs and errors prevent basic usage. | Project runs, but key components frequently fail or produce incorrect results. Significant functionality issues present. | Project is functional with most components working as intended. Some bugs or limitations affect user experience. | Project is fully working with components functioning reliably as intended. Minor issues may exist but don't impact core functionality. | Project is fully working with all components functioning seamlessly together as intended. Robust error handling, with no notable issues. |
+
+## Presentation (20%)
+
+Clear and engaging presentation of the project, highlighting the evolution of the project and usage/findings with the coding agent. Comprehensive explanation of the prompts submitted, specifications written, and other chat transcripts.
+
+| 4% | 8% | 12% | 16% | 20% |
+|---|---|---|---|---|
+| Presentation is unclear and disorganized. Little or no coverage of the project's evolution or coding agent usage. Prompts, specifications, and transcripts are not discussed. | Presentation covers basic points but lacks engagement. Project evolution and coding agent findings are only briefly mentioned. Few prompts, specifications, or transcripts are shown, with minimal explanation. | Clear presentation covering the main stages of the project's evolution and some coding agent findings. Key prompts, specifications, and transcripts are shown, but explanation lacks depth. | Clear and engaging presentation highlighting the project's evolution and usage/findings with the coding agent. Comprehensive explanation of prompts, specifications, and transcripts, including what worked and what didn't. | Outstanding presentation that captivates the audience with a compelling account of the project's evolution. Insightful coding agent findings that others can apply. Exceptional explanation of prompts, specifications, and transcripts, including how and why the approach changed over time. |

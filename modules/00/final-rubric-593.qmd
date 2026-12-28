@@ -1,0 +1,46 @@
+---
+title: "Rubric (Final Project CS-593)"
+format: html
+execute:
+  enabled: false
+---
+
+## Application and Usage of Coding Agent(s) (20%)
+
+Effective use of coding agent(s) through decomposition of tasks, providing sufficient context/specs, and creating and managing a disciplined lifecycle. Extension or customization of the agent (e.g., custom skills, MCP servers, hooks, subagents) with justification of the design. Submission of agent transcripts that demonstrate managing context, managing hallucination risk, and steering the coding agent correctly when off track.
+
+| 4% | 8% | 12% | 16% | 20% |
+|---|---|---|---|---|
+| Coding agent used with large, vague prompts and little or no task decomposition, context, or specs. No discernible lifecycle and no extension or customization. Transcripts are missing or show agent output accepted without review. | Some task decomposition, but context and specs are often insufficient. Lifecycle is ad hoc. Customization is trivial or unused in practice. Transcripts are incomplete or show limited awareness of context management, hallucinations, or when the agent is off track. | Tasks are reasonably decomposed with adequate context and basic specs. A lifecycle is evident but inconsistently followed. At least one working extension or customization, with limited justification. Transcripts show some context management and correction of the agent, although issues are sometimes caught late or missed. | Tasks are well decomposed with clear specs and sufficient context. A disciplined lifecycle is followed throughout most of the project. Useful extension or customization with a clear design justification. Complete transcripts demonstrate effective context management, verification of agent output, and correct steering when off track. | Exceptional decomposition with precise, well-maintained specs and carefully curated context. A disciplined lifecycle is followed and refined throughout the project. Sophisticated extension or customization, with design tradeoffs and alternatives thoroughly justified. Complete transcripts demonstrate proactive context management, systematic mitigation of hallucination risk, and early, decisive steering of the agent. |
+
+## SDLC Integration (10%)
+
+Incorporation of coding agent(s) into real software engineering workflows. Demonstrated interaction of coding agents beyond IDE plug-ins and application of correct security controls and safeguards, supported by a short threat model covering risks such as prompt injection, excessive permissions, and data exposure.
+
+| 2% | 4% | 6% | 8% | 10% |
+|---|---|---|---|---|
+| Coding agent used only for isolated code generation with no connection to a software engineering workflow. No security controls, safeguards, or threat model. | Limited workflow integration, with usage mostly confined to an IDE plug-in. Security controls are minimal or incorrectly applied. Threat model is superficial or generic. | Coding agent incorporated into some workflow stages (e.g., version control, testing), with at least one interaction beyond an IDE plug-in. Basic security controls in place. Threat model identifies relevant risks, but has gaps or is not clearly connected to the controls. | Coding agent effectively incorporated into multiple workflow stages (e.g., testing, code review, CI/CD), with clear interaction beyond IDE plug-ins. Threat model covers the main risks to the project, with appropriate security controls correctly applied to each. | Coding agent seamlessly integrated across the software development lifecycle, with sophisticated use well beyond IDE plug-ins. Thorough, project-specific threat model with comprehensive controls (e.g., least privilege, sandboxing, secrets handling, human approval). Controls are tested, and residual risks are discussed. |
+
+## Functionality (10%)
+
+The resulting project (created by the coding agent) should be fully working with components functioning as intended.
+
+| 2% | 4% | 6% | 8% | 10% |
+|---|---|---|---|---|
+| Project is largely non-functional. Major bugs and errors prevent basic usage. | Project runs, but key components frequently fail or produce incorrect results. Significant functionality issues present. | Project is functional with most components working as intended. Some bugs or limitations affect user experience. | Project is fully working with components functioning reliably as intended. Minor issues may exist but don't impact core functionality. | Project is fully working with all components functioning seamlessly together as intended. Robust error handling, with no notable issues. |
+
+## Research and Evaluation (10%)
+
+Investigation of a focused question about the use of coding agents through a small controlled comparison on the project. The question may compare ways of working (e.g., "Do detailed specs reduce rework compared with iterative prompting?"), coding harnesses (e.g., "How does the choice of harness affect the number of human interventions when using the same model?"), or models (e.g., "Does a larger model justify its cost for well-specified tasks in the same harness?"). Use of defined measures (e.g., test pass rate, number of human interventions, cost, defects found in review), with results related to cited papers and limitations discussed.
+
+| 2% | 4% | 6% | 8% | 10% |
+|---|---|---|---|---|
+| No clear research question or comparison. Claims are anecdotal or unsupported. No papers cited. | Research question is vague or comparison is poorly designed. Measures are undefined or data is insufficient to support the findings. Few or irrelevant papers cited. | Clear research question with a basic comparison and defined measures. Results are reported, but there are gaps in the method, analysis, or discussion of limitations. Relevant papers cited, but only loosely connected to the results. | Focused research question with a well-designed comparison and appropriate measures. Tasks and conditions are kept consistent, with harness and model versions documented. Conclusions are supported by project data and related to relevant, well-cited papers. Limitations are clearly discussed. | Insightful research question with a rigorous, reproducible comparison and well-justified measures. Nuanced analysis, including unexpected or negative results where found. Findings are critically compared with well-cited papers, with thorough discussion of limitations and implications for practice. |
+
+## Presentation (10%)
+
+Clear and engaging presentation of the project, highlighting the evolution of the project, usage/findings with the coding agent, and research findings. Comprehensive explanation of the prompts submitted, specifications written, and other chat transcripts.
+
+| 2% | 4% | 6% | 8% | 10% |
+|---|---|---|---|---|
+| Presentation is unclear and disorganized. Little or no coverage of the project's evolution, coding agent usage, or research findings. Prompts, specifications, and transcripts are not discussed. | Presentation covers basic points but lacks engagement. Project evolution, coding agent findings, and research findings are only briefly mentioned. Few prompts, specifications, or transcripts are shown, with minimal explanation. | Clear presentation covering the main stages of the project's evolution, some coding agent findings, and a summary of the research. Key prompts, specifications, and transcripts are shown, but explanation lacks depth. | Clear and engaging presentation highlighting the project's evolution, usage/findings with the coding agent, and research findings. Comprehensive explanation of prompts, specifications, and transcripts, including what worked and what didn't. | Outstanding presentation that captivates the audience with a compelling account of the project's evolution. Research method and findings are communicated with clarity and insight that others can apply. Exceptional explanation of prompts, specifications, and transcripts, including how and why the approach changed over time. |
