@@ -1,0 +1,47 @@
+---
+title: "Rubric (Final Project CS-393, Path B: Build a Coding Agent)"
+format: html
+execute:
+  enabled: false
+---
+
+This rubric is for projects that create a new coding agent/harness from scratch using open-source tools. For projects that use an existing coding agent to create a new project, see the [Path A rubric](final-rubric-393.qmd).
+
+## Project Requirements
+
+- **From scratch:** You must write the agent loop, tool execution, and context management yourself. Model SDKs, hosted or open-weight models, and libraries for supporting functions (e.g., UI, parsing, sandboxing) are permitted. Forking an existing harness, or wrapping a framework that supplies the agent loop, does not qualify.
+- **Use of coding agents:** You may use existing coding agents to help build your harness. Transcripts must be submitted, and you must be able to explain any part of your code on request.
+- **Benchmark tasks:** Your harness will be assessed using a shared set of coding tasks provided by the instructor, together with a small number of tasks that you choose.
+- **Scope:** A small, reliable command-line agent can earn full marks. Additional features or a polished UI are not required.
+
+## Agent Architecture and Implementation (20%)
+
+Design and implementation of the agent loop, tools, context management, error recovery, and stopping conditions. Clear explanation of design decisions, and understanding of the code submitted.
+
+| 4% | 8% | 12% | 16% | 20% |
+|---|---|---|---|---|
+| Agent loop is missing, non-functional, or supplied by an existing harness or framework. Few or no working tools. No context management. Student is unable to explain the design or code. | Basic agent loop with limited or poorly defined tools. Context is unmanaged or frequently overflows. Little error recovery, and stopping conditions are unreliable. Explanation of the design or code has significant gaps. | Working agent loop with a reasonable set of tools (e.g., read, edit, search, run commands). Basic context management, error recovery, and stopping conditions, with some weaknesses. Main design decisions are explained, but with limited justification. | Well-structured agent loop with clearly defined, well-described tools. Effective context management, recovery from tool and model errors, and reliable stopping conditions. Design decisions are clearly explained, and the student demonstrates a solid understanding of the code. | Exceptional architecture that is simple, modular, and easy to extend. Carefully designed tools give the model precise, actionable feedback. Context management and error recovery remain robust over long tasks. Design tradeoffs and alternatives are thoroughly justified, with complete command of the code. |
+
+## Safety and SDLC Integration (10%)
+
+Application of correct security controls and safeguards within the harness (e.g., permissions, sandboxing, human approval, secrets handling). Demonstrated use of the harness in real software engineering workflows (e.g., version control, testing, headless/CI use).
+
+| 2% | 4% | 6% | 8% | 10% |
+|---|---|---|---|---|
+| No security controls or safeguards, with the agent able to run any action unchecked. No connection to a software engineering workflow. | Security controls are minimal, incorrectly applied, or easily bypassed. Limited workflow integration. | Basic security controls in place (e.g., approval before running commands), but with gaps. Harness used in at least one real workflow stage (e.g., version control, testing). | Appropriate permissions, isolation, human approval, and secrets handling correctly applied. Harness effectively used in multiple workflow stages (e.g., version control, testing, headless/CI use). | Comprehensive, layered security controls that follow least privilege, are tested, and are well justified. Harness integrates seamlessly across the software development lifecycle, including unattended use with suitable safeguards. |
+
+## Functionality (10%)
+
+The resulting harness should be fully working and complete real coding tasks reliably. Assessment considers the behavior of the harness as well as task completion, recognizing that some failures are due to the limits of the underlying model.
+
+| 2% | 4% | 6% | 8% | 10% |
+|---|---|---|---|---|
+| Harness is largely non-functional. Crashes or major errors prevent it from completing even simple tasks. | Harness runs, but completes only simple tasks and frequently crashes, stalls, or loops. Failures are not handled. | Harness completes some of the benchmark tasks. Some bugs or inconsistent behavior, with failures only partly handled or reported. | Harness completes most of the benchmark tasks and behaves reliably. Failures are handled sensibly and clearly reported. Minor issues may exist but don't impact core functionality. | Harness completes the benchmark tasks consistently, including multi-step tasks, within the limits of the underlying model. Robust handling and clear reporting of all failures, with no notable issues in the harness. |
+
+## Presentation (20%)
+
+Clear and engaging presentation of the harness, including a live demonstration and the evolution of the design. Comprehensive explanation of the agent's traces (prompts, tool calls, and results), showing how the harness behaves and why.
+
+| 4% | 8% | 12% | 16% | 20% |
+|---|---|---|---|---|
+| Presentation is unclear and disorganized. No working demonstration. Little or no coverage of the design or its evolution. Agent traces are not discussed. | Presentation covers basic points but lacks engagement. Demonstration is limited or largely unsuccessful. Evolution of the design is only briefly mentioned. Few traces are shown, with minimal explanation. | Clear presentation with a working demonstration of basic tasks. Main stages of the design's evolution are covered. Key traces are shown, but explanation lacks depth. | Clear and engaging presentation with an effective live demonstration. Evolution of the design is highlighted, including what worked and what didn't. Comprehensive explanation of traces, including how the harness handles failures. | Outstanding presentation that captivates the audience, with a compelling live demonstration on realistic tasks. Insightful account of how and why the design changed over time, with lessons that others can apply. Exceptional explanation of traces, connecting agent behavior to specific design decisions. |

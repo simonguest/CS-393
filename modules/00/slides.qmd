@@ -95,8 +95,10 @@ logo: ../../theme/logos/DigiPen_RGB_Red.png
 - Module Assignments: 40% of grade (8 x 5%)
 - Final Project: 60% of grade
 - [Rubric for the weekly assignments](weekly-rubric.qmd){.external target="_blank"}
-- [Rubric for the final project (CS-393)](final-rubric-393.qmd){.external target="_blank"}
-- [Rubric for the final project (CS-593)](final-rubric-593.qmd){.external target="_blank"}
+- [Rubric for the final project (CS-393, Path A)](final-rubric-393.qmd){.external target="_blank"}
+- [Rubric for the final project (CS-393, Path B)](final-rubric-393-b.qmd){.external target="_blank"}
+- [Rubric for the final project (CS-593, Path A)](final-rubric-593.qmd){.external target="_blank"}
+- [Rubric for the final project (CS-593, Path B)](final-rubric-593-b.qmd){.external target="_blank"}
 
 ## Handing in work
 

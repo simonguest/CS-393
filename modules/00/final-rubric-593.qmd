@@ -1,9 +1,11 @@
 ---
-title: "Rubric (Final Project CS-593)"
+title: "Rubric (Final Project CS-593, Path A: Use a Coding Agent)"
 format: html
 execute:
   enabled: false
 ---
+
+This rubric is for projects that use an existing coding agent to create a new project. For projects that create a new coding agent/harness from scratch, see the [Path B rubric](final-rubric-593-b.qmd).
 
 ## Application and Usage of Coding Agent(s) (20%)
 
