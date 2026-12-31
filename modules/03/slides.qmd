@@ -1,0 +1,240 @@
+---
+title: "Module 3: Evolution of Coding Agents"
+format:
+  revealjs:
+    slide-number: true
+    incremental: true
+    center-title-slide: true
+    theme: default
+logo: ../../theme/logos/DigiPen_RGB_Red.png
+bibliography: references.bib
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #ba1127 0%,  #850022 20%, #000000 100%)"
+  data-background-image: "../../theme/logos/DigiPen_Dragon_Shield_RGB_Black.png"
+  data-background-opacity: "0.3"
+---
+
+## Recap
+
+- TBD
+
+## Lesson Objectives
+
+- TBD
+
+## Software transformation
+
+- In the past 12 months, coding agents have transformed decades-old methods of writing software
+- As of July 2026, **90% of professional developers are using coding agents weekly** (source: JetBrains Dev Ecosystem survey)
+- **68% of them using agents daily**
+
+## Software transformation
+
+- Rapid acceleration of coding tools
+- Claude Code used by 40% of developers (from 18% in Jan 2026)
+- Codex used by 16% of developers (from 3% in Jan 2026)
+- Claude Code creator, Boris Cherny, stated that 100% of his contributions to Claude Code are written by Claude Code
+- 80% of code at Anthropic is written by Claude Code (as of May 2026)
+
+## How did we get here?
+
+- **2020 - GPT-3** (OpenAI): not trained specifically on code, but surprised researchers by generating coherent snippets
+- **2021 - OpenAI Codex**: GPT-3 fine-tuned on 54M GitHub repos (~159GB of Python)
+- **2021 - GitHub Copilot technical preview**: first public coding agent, powered by Codex
+
+## How did we get here?
+
+- While the models were trained on code, the developer experience was still basic:
+  - Glorified auto-complete
+
+## How did we get here?
+
+![](images/copilot.png){.lightbox}
+
+## How did we get here?
+
+- In addition...
+  - Limited ability to ask questions about the codebase
+  - Many context limit challenges
+    - Trying to understand the whole of the repo in window was virtually impossible
+
+## How did we get here?
+
+- Two major developments in 2023+:
+  - Context windows grew from 4k → 128k → 1M+ tokens
+  - Models could reason across entire codebases
+  - Introduction of the **coding harness** or now most commonly known, **coding agent**
+
+## How did we get here?
+
+- Early coding agents
+  - Devin, Aider, Cursor
+    - Agents that could read files, make edits, and run tests with limited human intervention
+  - Showed promise on benchmarks (18% on SWE-Bench) but...
+    - Explicit plan and work modes
+    - Often one-shot suggestions that ran in a loop
+
+## Today's coding agents
+
+- Multi-step planners and reasoners
+- Tool access (bash, web, python, etc.)
+- Manage their context (through memory, skills, etc.)
+- Manage their reasoning effort (model selection)
+- Often delegate to multiple, background agents for tasks
+
+## Using a coding agent
+
+![](images/claude-code.png){.lightbox}
+
+## Using a coding agent - CLI
+
+![](images/cli.png){.lightbox}
+
+## Using a coding agent - IDE
+
+![](images/ide.png){.lightbox}
+
+## Using a coding agent - Desktop
+
+![](images/desktop.png){.lightbox}
+
+## Using a coding agent - Mobile
+
+![](images/mobile.png){.lightbox fig-align="center" width="300px"}
+
+## Components of a coding agent
+
+- `CLAUDE.md` (`AGENTS.md`)
+  - Injected at the start of every conversation
+  - Introduces the coding agent to your project/repo/architecture
+  - Also used for style conventions/preferences
+  - Can have multiple `CLAUDE.md`/`AGENTS.md` files in hierarchy
+  - [Examples](https://agents.md/#examples){.external target="_blank"}
+
+## Components of a coding agent
+
+- `SKILL.md`
+  - Separate skill file, loaded on-demand by the agent
+  - Used for defining how specific features are developed
+    - New web components for a site
+    - How content should be translated/localized
+  - Helps reduce the size of `CLAUDE.md`/`AGENTS.md`
+
+# Demo
+
+Using Claude Code to build a simple todo app
+
+## Options and costs
+
+- Many different agents. Most popular (in order):
+  - **Claude Code**
+  - **GitHub Copilot**
+  - **OpenAI Codex**
+  - **Cursor**
+  - **JetBrains Junie**
+  - **Google Antigravity**
+
+## Options and costs
+
+![](images/comparing_agents.webp)
+
+## Options and costs
+
+- Monthly subscription 
+  - Subs run between $20/mo - $200/mo
+  - Daily/weekly max token limits
+  - Option to "top up" if you go over
+
+## Options and costs
+
+![](images/claude-costs.png){.lightbox fig-align="center" width="80%"}
+
+## Options and costs
+
+- Pay-as-you-go API
+  - Either with developer account or via OpenRouter
+  - No monthly commitment, but much higher costs
+  - $20 -> ~$2K if tokens are managed well
+  - OpenRouter does have much cheaper options
+    - Sonnet 5 = $2/M input; $10/M output
+    - Qwen 3.8 = $0.15/M input; $1.875/M output
+
+## Options and costs
+
+- "Tokenmaxxing" - org-based developer leaderboards
+- Being frugal with tokens
+  - Don't vibe code your app!
+  - Choose models carefully (Sonnet vs. Opus vs. Fable)
+  - Spread requests throughout the day
+  - Limit access to testing tools (e.g., Chrome browser access)
+
+## Can I run coding agents locally?
+
+- Yes, albeit with many caveats:
+  - You'll need a well-spec'd laptop
+  - Token generation will be slower
+  - Models have much smaller context windows
+- Good for small, focused features
+- Great for long-running, synthetic data generation
+- Offline access with no API costs
+
+## Can I run coding agents locally?
+
+- **OpenCode** is an open-source, terminal-based AI coding agent
+  - Runs entirely locally using any OpenAI-compatible API server (e.g., LM Studio)
+  - Reads and edits files, runs shell commands, and iterates on code
+- **Model-agnostic** Swap in any local model (Qwen, DeepSeek, Llama, etc.) via a config file
+
+# Demo
+
+OpenCode running with local model
+
+
+# Looking Ahead
+
+## Looking Ahead
+
+- [This week's assignment!](){.external target="_blank"}
+- TBD
+
+# References
+
+## References
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+
+.reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: 'Inter', sans-serif;
+}
+
+.reveal .slides > section > h1,
+.reveal .slides > section > h2,
+.reveal .slides > section > section > h1,
+.reveal .slides > section > section > h2 {
+  color: #ba1127;
+}
+                                                                        
+.slide-background.blurred .slide-background-content {
+  filter: blur(8px);
+}
+.slide-background.darken .slide-background-content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+#title-slide h1, #title-slide h2, #title-slide p, #title-slide .author,
+#title-slide .quarto-title-author-name, #title-slide .quarto-title-authors {
+  color: white !important;
+}
+.justify {
+  text-align: center;
+}
+.white, .white h1, .white h2, .white h3, .white p, .white li {
+  color: white !important;
+}
+.red, .red h1, .red h2, .red h3, .red p, .red li {
+  color:  #8B0000 !important;
+}
+</style>

@@ -1,31 +1,52 @@
 ---
-title: "Module 2 Assignment: Gradio-based Chatbot"
+title: "Module 3 Assignment: Extend the Campus Agent"
 format: html
 execute:
   enabled: false
 ---
-**Objective:** Build a Gradio-based chat interface that helps a user complete tasks.
+**Objective:** Extend the DigiPen Campus Agent by adding a new specialized agent that handles a specific domain.
+
+**Background:**
+
+The Campus Agent currently has four specialized agents: Building Agent, Course Agent, Handbook Agent, and Cafe Agent. Your task is to add a fifth agent that serves a new purpose on campus.
+
+**Suggested Agent Ideas (pick one, or create your own):**
+
+- **Events Agent** - Helps students find information about campus events, club meetings, and activities
+- **IT Agent** - Assists with common IT issues, lab software, and printing
+- **Library Agent** - Helps students find resources, reserve study rooms, or check hours
+- **Career Services Agent** - Provides information about internships, resume reviews, and career fairs
+- **Transportation Agent** - Helps with parking, shuttle schedules, and commute options
 
 **Requirements:**
 
-- Gradio chat interface with streaming responses
-- Pick your own scenario for your helpful chatbot
-- Implements a well-thought out system prompt (with feedback on the rationale behind it).
-- Demonstrates at least 2 different models via OpenRouter as a dropdown in Gradio. (Not necessarily at the same time.)
-  - Try to pick models of different sizes to compare the differences. If you search for free models (https://openrouter.ai/models?q=free) you can also avoid incurring any costs.
-- Use structured outputs when returning results to the user (e.g., a downloadable itinerary for a travel agent)
-  - Example schema: Trip with fields like destination, duration_days, activities (list), budget_level, daily_schedule (list of day objects)
+1. **Create a new agent** with appropriate instructions (system prompt)
+2. **Implement knowledge retrieval** using one (or more!) of these approaches:
+   - Add documents to the vector store and use `FileSearchTool`, OR
+   - Use the `WebSearchTool` to give your agent access to the web, OR
+   - Create a custom tool using `@function_tool` that returns relevant data (should be more complex than the cafe example) OR
+   - Create a new (or select an existing) MCP server
+3. **Integrate with the main Campus Agent** via handoff
+4. **Test your agent** with at least 3 different queries and document the results
+5. **Use the OpenAI Traces Dashboard** to debug at least one interaction and include a screenshot or description of what you observed
 
-**Deliverable: A link to a single .py file in your GitHub repo:**
+**Deliverable: A Colab/Jupyter notebook with:**
 
-- Uses OPENROUTER_API_KEY for the API token. (Please do not check in your .env file!)
-- Comments in your code explaining how it works
-- A separate .md (Markdown) file of your observations - what worked well / what do you wish it could do better?
+- Code cells with your implementation (building on the campus-agent.ipynb starter)
+- Uses OPENAI_API_KEY for the API token. (Please do not include your API key in your notebook!)
+- Markdown cells explaining:
+  - What agent you chose and why
+  - How you implemented knowledge retrieval (vector store vs. custom tool)
+  - Your test queries and the agent's responses
+  - What you learned from the Traces Dashboard (what worked, what didn't, any debugging insights)
 
-- You can use Claude/Codex to create this Gradio app, but you should fully understand how the API calls work.
+**Bonus:**
 
-**Hint**
+Deploy your extended Campus Agent to [Hugging Face Spaces](https://huggingface.co/spaces){.external target="_blank"} and include the URL in your submission. Remember to add your OPENAI_API_KEY as a secret in your Space settings (not in the code!).
 
-- To get streaming and structured outputs working in Gradio, you may want to think of this as two calls to the model:
-  - The first call asks the model to think about the problem (e.g., "How can you help the user solve their travel question?") You can use streaming to display the response token-by-token in Gradio.
-  - The second call then takes the model's prior answer and creates a new call (e.g., "From your thinking, create an itinerary.") You can then use structured outputs to ensure that this matches the schema, and map that to a component in the Gradio UI (gr.JSON is fine to display this, unless you want to get more creative :).
+**Hints:**
+
+- Start by copying the campus-agent.ipynb notebook and modifying it
+- Keep your agent's scope focused. A narrower domain with good data works better than a broad domain with sparse data
+- If using the vector store, you can upload files via the [OpenAI Platform Storage](https://platform.openai.com/storage){.external target="_blank"}
+- If using a custom tool, remember that the function's docstring helps the LLM understand when to call it

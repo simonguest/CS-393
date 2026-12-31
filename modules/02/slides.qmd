@@ -1,5 +1,5 @@
 ---
-title: "Module 2: Exploring Hosted LLMs"
+title: "Module 2: Introducing Agents"
 format:
   revealjs:
     slide-number: true
@@ -10,573 +10,562 @@ format:
     width: 1050
     height: 700
     margin: 0.15
-    mermaid-format: svg
     mermaid:
       theme: neutral
+logo: ../../theme/logos/DigiPen_RGB_Red.png
+bibliography: references.bib
 title-slide-attributes:
   data-background-gradient: "linear-gradient(135deg, #ba1127 0%,  #850022 20%, #000000 100%)"
   data-background-image: "../../theme/logos/DigiPen_Dragon_Shield_RGB_Black.png"
   data-background-opacity: "0.3"
-logo: ../../theme/logos/DigiPen_RGB_Red.png
-bibliography: references.bib
-execute:
-  enabled: false
 ---
 
 ## Recap
 
-- Explored the history of vector embeddings and tokenization
-- Understood the transformer architecture at a high level
-- Used our first transformer to translate language
-- Covered a brief history of early generative transformers
-- Became familiar with the basics of notebooks and Python
+- TBD
 
 ## Lesson Objectives
 
-- Understand the evolution and licensing of models from GPT-2 through to modern day
-- Understand instruction-tuned models, how they work, and how to configure
-- Setup and use OpenRouter for accessing hosted models
-- Understand the OpenAI API specification, the request/response payload, parameters, streaming, and structured outputs
-- Create and share our first chat interface using a Gradio-based UI
+- TBD
 
-# From GPT-2 to GPT-3.5
+# Why Agents?
 
-## From GPT-2 to GPT-3.5
+## Why Agents?
 
-```{mermaid}
-timeline
-    Feb 2019 : OpenAI releases GPT-2
-             : 1.5B parameters
-             : Initially withheld full model due to concerns about misuse
-             : Demonstrates impressive text generation capabilities with minimal fine-tuning
+- Limitations of our prior chatbots
+  - Needs constant human input every turn; No ability to plan beyond a single interaction
+  - Single model with single context (conversation)
+  - No ability to interact with external systems
 
-    May 2020 : OpenAI releases GPT-3
-             : 175B parameters
-             : Demonstrates strong few-shot learning capabilities
-             : Marks a significant leap in model capabilities and scale
+# Introducing Agents
 
-    June 2020 : GPT-3 available through OpenAI API
-              : Still a completion model, not instruction-tuned
+## What is an Agent?
 
-    2021 : InstructGPT Development
-          : Built on GPT-3 with RLHF fine-tuning
-          : Trained to follow instructions and understand user intent
-          : Key innovation enabling ChatGPT
-    
-    Jan 2021 : Anthropic Founded
-             : Founded by Dario & Daniela Amodei with ~7 senior OpenAI employees
-             : Dario led GPT-2/3 development and co-invented RLHF
+![Source: https://www.youtube.com/watch?v=bwXaJXgezf4](./images/quote-1.png)
 
-    Nov 2022 : ChatGPT Launch
-              : Built on GPT-3.5 using RLHF
-              : 1M+ users in 5 days
-              : Sparked widespread interest in generative AI
-```
+## What is an Agent?
 
-## Completion vs. Instruction-Tuned
+![Source: https://www.weforum.org/stories/2025/06/cognitive-enterprise-agentic-business-revolution/](./images/quote-2.png)
 
-- Completion Model just predicts the next token
-  - Input prompt: `Mary had a little`
-  - Max total tokens: `50`
-  - Temperature: `0 - 1.0`
-  - top_k: consider only the top k tokens in the response
-  - top_p: Nucleus sampling (probability cut off - 0 and 1.0)
-- Output
-  - `Mary had a little lamb, its fleece was white as snow...`  (up to max tokens)
+## What is an Agent?
 
-## Completion vs. Instruction-Tuned
+![Source: https://www.crn.com/news/ai/2025/10-hottest-agentic-ai-tools-and-agents-of-2025-so-far](./images/quote-3.png)
 
-- You can't really converse with it
-- `What should I do on my upcoming trip to Paris?` (max tokens = 75)
-- `What should I do on my upcoming trip to Paris? Please provide a detailed plan of action to help me plan my trip to Paris. 1. Research the best time to travel to Paris:`
+## What is an Agent?
 
-## Instruction-Tuned Models
+![Source: https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027](./images/quote-4.png)
 
-- Supervised Fine-Tuning
-  - Large datasets of questions/answers, tasks/completions, demonstrating helpful assistant behavior
-- Chat Templates
-  - Structured format to distinguish speakers in a conversation: Typically **system**, **user**, and **assistant**
-- RLHF (Reinforcement Learning from Human Feedback)
-  - Human raters rank different model responses, training a reward model
+## What is an Agent?
 
-## What's a Chat Template?
+Imagine a __DigiPen Campus Assistant__: An AI agent that can help you navigate anything and everything at DigiPen!
 
-- The format used to train instructional models on conversations involving system, user, and assistant prompts.
-- Each model family uses a different format (there is no universal standard)
-- Wrong format will likely generate nonsense/garbage
+- "Where can I find the 'Hopper' room?"
+- "Can you tell me more about FLM201?"
+- "Oh, and what's today's vegetarian option at the Bytes Cafe?"
 
-## ChatML (GPT-3.5 and other models)
+## Five Characteristics of Agents
 
-```
-<|im_start|>system
-You help travelers make plans for their trips.<|im_end|>
-<|im_start|>user
-Hello<|im_end|>
-<|im_start|>assistant
-Hi there! How can I help you?<|im_end|>
-<|im_start|>user
-What should I do on my upcoming trip to Paris?<|im_end|>
-<|im_start|>assistant
+1. Agents are **Planners**
 
-```
+- Agents are driven by goals
+- And they can put together a plan for the steps to complete that goal.
+  - "First, I will discover where course information is located"
+  - "Then I will search for any courses that reference FLM201"
+  - "Then I summarize all of the key points for the student"
 
-## System, User, Assistant
+## Five Characteristics of Agents
 
-- **System** prompt sets the intention for the model, guiding the output
-  - "You are a helpful assistant"
-  - "You help students with their math homework"
-  - "You help travelers make plans for their trips"
-  - Has to come first in the conversation
-  - Only one system prompt
-  - Optional for some models
+2. Agents are **Autonomous**
 
-## System, User, Assistant
+- Agents can then go off and execute the plan, independent of human input
+- The concept of "human in the loop" still applies for confirmation
+  - e.g. "Do you really want to place this order at the Bytes Cafe?"
 
-- System Prompt best practices
-  - **Be specific**: "You are a Python programming tutor who explains concepts using simple analogies and provides code examples."
-  - **Define output**: "List no more than 3 suggestions. Always show your work step by step."
-  - **Set boundaries**: "If you are asked questions outside coding, politely redirect the student back to the task."
+## Five Characteristics of Agents
 
-## System, User, Assistant
+3. Agents are **Reactive**
 
-- **User** prompt is the message (request) from the user
-  - "How many 'r's in Strawberry?"
-  - "What is linear algebra?"
-  - "What should I do on my upcoming trip to Paris?"
-- **Assistant** prompt is the message (reply) from the model
-  - "There are three r's in Strawberry"
-  - "Linear algebra is the branch of mathematics that studies vectors, etc."
-  - "Here are some suggestions for your upcoming trip to Paris: 1. Explore the Louvre Museum: etc."
+- Agents can change mid-course depending on what they find and/or the environment.
+  - e.g. "I couldn't find any course information on FLM201. I'm going to check if there are other 200-level FLM courses before responding to the student."
 
-## Chat Templates in Practice
+## Five Characteristics of Agents
 
-{{< embed notebooks/instruction-tuned.ipynb#chat-template echo=true >}}
+4. Agents have **Persistence**
 
-## Completion vs. Instruction-Tuned
+- Agents often have memory systems beyond the current conversation
+- Broadly classified as short and long-term memory 
+  - Short-term memory could be your order request at the Bytes cafe
+  - Long-term memory could be your food preferences
 
-{{< embed notebooks/instruction-tuned.ipynb#base-model echo=true outputs=false >}}
+## Five Characteristics of Agents
 
-## Completion vs. Instruction-Tuned
+5. Agents can **Interact** with external systems
 
-{{< embed notebooks/instruction-tuned.ipynb#base-model >}}
-
-## Completion vs. Instruction-Tuned
-
-{{< embed notebooks/instruction-tuned.ipynb#it-model echo=true outputs=false >}}
-
-## Completion vs. Instruction-Tuned
-
-{{< embed notebooks/instruction-tuned.ipynb#it-model >}}
-
-# Demo
-
-Completion vs. Instruction-Tuned Model notebook in Codetto
+- Agents can **delegate** to other agents for complex tasks
+  - (Or for tasks where other agents are better suited for.)
+  - e.g., Campus Agent -> delegating to a Course Agent
+- Agents can also be given access to external **tools**
+  - e.g., File search, Web search, access to the Bytes Cafe API
 
 # Hands-On
 
-Experiment with your own phrases in the "Completion vs. Instruction-Tuned Models" notebook. 
+Try the DigiPen Campus Agent!
 
-Where is the base model similar? Where does instruction-tuned make a difference?
+[**https://simonguest-campus-agent.hf.space/**](https://simonguest-campus-agent.hf.space/){.external target="_blank"}
 
-# Model Evolution
+Q: What worked? What surprised you?
 
-## Model Evolution (GPT 3.5 onwards)
+Q: What didn't work? Where did the agent fail?
 
-```{mermaid}
-timeline
-    Nov 2022 : ChatGPT Launch
-                  : Built on GPT-3.5 using RLHF
-                  : 1M+ users in 5 days
-                  : Sparked widespread interest in generative AI
+# OpenAI Agents SDK
 
-    Feb 2023 : Llama 1 Released
-                  : Meta's LLaMA (7B, 13B, 33B, 65B parameters)
-                  : 13B model exceeded GPT-3 (175B) on most benchmarks
-                  : Text completion only (Alpaca fine-tune added instructions)
+## OpenAI Agents SDK
 
-    Jul 2023 : Llama 2 Released
-              : Available in 7B, 13B, 70B sizes
-              : Trained on 40% more data than Llama 1
-              : First open-weights Llama for commercial use
+- [Announced](https://openai.com/index/new-tools-for-building-agents/){.external target="_blank"} in Mar 2025
+  - Together with web search, file search, and computer use
+  - And a new Responses API (formerly Assistants API)
+
+## OpenAI Agents SDK
+
+- Created to address the gap between chat completions (what we were using last week) and multi-step systems
+  - vs. building your own, which a lot of developers were doing at the time
+- Integrates function calling, handoffs, and session management in the same package
+- Supports Python and TypeScript; MIT licensed
+
+## Not the only Agent SDK in town!
+
+![Source: https://e2b.dev](./images/ai-agents-landscape.png)
+
+## LangGraph 
+- https://langchain-ai.github.io/langgraph/
+- Python only
+- MIT License
+- One of the first agent frameworks, building on LangChain
+  - IMO, too abstract/complex/bloated
+
+## Crew.ai
+
+- https://github.com/crewaiinc/crewai
+- Python only
+- One of the more popular commercial offerings
+  - (Although they do have an MIT License/freemium model)
+
+## Microsoft 
+
+- AutoGen
+  - https://microsoft.github.io/autogen/stable/
+  - Python (.NET coming soon)
+  - MIT License
+- Microsoft Semantic Kernel
+  - https://github.com/microsoft/semantic-kernel
+  - Python, .NET, Java
+  - MIT License
+
+## Microsoft
+
+- Now converging into the [Microsoft Agent Framework](https://github.com/microsoft/agent-framework){.external target="_blank"}
+- One of the few agent SDKs to support .NET
+- Speaking of which, why are most SDKs in Python?
+
+# How Does the Campus Agent Work?
+
+## Agent Structure
+
+![Agents and tools for the DigiPen Campus Agent](./images/agent_graph.png)
+
+## Campus Agent
+
+{{< embed notebooks/campus-agent.ipynb#campus-agent echo=true outputs=false >}}
+
+## Building Agent
+
+{{< embed notebooks/campus-agent.ipynb#building-agent echo=true outputs=false >}}
+
+## Course Agent
+
+{{< embed notebooks/campus-agent.ipynb#course-agent echo=true outputs=false >}}
+
+## Handbook Agent
+
+{{< embed notebooks/campus-agent.ipynb#handbook-agent echo=true outputs=false >}}
+
+## What's a Vector Store?
+
+- A way to provide domain-specific knowledge beyond training data
+  - e.g., current semester course information that is newer than GPT-5.2's cutoff date
+- We could just insert these into the context window
+  - But doesn't scale to more than a few documents
+
+## What's a Vector Store?
+
+- Instead, we use a vector store
+  - Converts documents, paragraphs, or sentences into vector embeddings
+  - (Remember these from module 1? :)
+- Similar concepts are close to each other in vector space
+  - Which makes it efficient to query
+- Queries return the document (or pages within a document) that match
+  - e.g., "Michelangelo" returns "Page 1 of the floor map"
+
+## What's a Vector Store?
+
+- Foundation for RAG (Retrieval Augmented Generation)
+  - (Which we will cover in module 6)
+- Many different types of vectors stores/databases
+- For now, we will be using OpenAI's storage
+
+## What's a Vector Store?
+
+![](./images/openai-vector-store.png){.lightbox}
+
+## Agent Structure
+
+![Agents and tools for the DigiPen Campus Agent](./images/agent_graph.png)
+
+## Why Do Agents Need Tools?
+
+- The scope of the agent's ability is contained within the model
+- Tools enable the agent to reach out to systems beyond the model
+- Examples
+  - Read a file from disk or search the web (built in)
+  - Calculator (because LLMs aren't great at math)
+  - Code interpreter (running code on the fly)
+
+## OpenAI Tool Calling
+
+- Introduced by OpenAI in June 2023
+- Originally called Function Calling
+- Models are fine-tuned to return a structured function_call JSON object, specifying which function to call and with what arguments.
+- Tools are provided as functions
+- Option for the LLM to decide when to call the tool (always, never, auto)
+
+## Cafe Agent
+
+{{< embed notebooks/campus-agent.ipynb#cafe-agent echo=true outputs=false >}}
+
+## Cafe Agent Tool
+
+{{< embed notebooks/campus-agent.ipynb#cafe-agent-tool echo=true outputs=false >}}
+
+## Sidebar: Fine-tuning models for Tools
+
+- How do models know when they should call a tool?
+  - Models are fine-tuned on conversations with tool call examples
+  - The model learns patterns like "when the user asks about the weather, call the get_weather tool"
+  - The request to call the tool is returned as a JSON payload
+
+## Sidebar: Fine-tuning models for Tools
+
+```json
+{
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_abc123",
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "arguments": "{\"location\": \"San Francisco\", \"unit\": \"celsius\"}"
+      }
+    }
+  ]
+}
 ```
 
-## Closed vs. Open Models
+## Sidebar: Fine-tuning models for Tools
 
-- **Closed Source:** 
-  - Hosted models
-  - No ability to inspect the weights of the models
-  - No ability to download the models
-  - OpenAI GPT-5, Claude Sonnet 4.5, Google's Gemini
-  - Very large models; often referred to as **foundational** models or **frontier** models
+- The client then calls the tool with the required parameters
+- And returns the result back to the model as a "tool" role message
 
-## Closed vs. Open Models
+## Sidebar: Fine-tuning models for Tools
 
-- **Open Weight:** 
-  - Downloadable model files
-  - You can download the model files with pretrained weights, but no training data
-  - No training data == No ability to recreate the model from scratch
-  - Meta's Llama, Google's Gemma, Alibaba's Qwen, OpenAI gpt-oss-120b 
-  - Range from small to medium in size (1Gb - 500Gb+)
+```json
+{
+  "role": "tool",
+  "tool_call_id": "call_abc123",
+  "content": "{\"temperature\": 18, \"condition\": \"partly cloudy\", \"humidity\": 65, \"wind_speed\": 12}"
+}
+```
 
-## Closed vs. Open Models
+## Sidebar: Fine-tuning models for Tools
 
-- **Open Source:** 
-  - Models with access to the training data set
-  - You can download the model files with pretrained weights **and** the training data used to train it
-  - i.e., you could create the model from scratch
-  - Examples: AI2's OLMo, NVIDIA Nemotron
+- RLHF is used to improve the accuracy for tool selection
+  - Rewards are given for correctly choosing the right tool for a task
+  - Or penalized for hallucinating tools and methods that don't exist
 
-## Discovering Open Models
+# Let's Run the Campus Agent
 
-![Source: https://huggingface.co](./images/huggingface.png)
+## Let's Run the Campus Agent
 
-## What is Hugging Face?
+- Does the OpenAI Agents SDK work with OpenRouter?
+  - Yes and No :)
+- Yes to core functionality
+  - Creating an agent, handoffs, calling custom tools
+- No to calling built-in OpenAI tools
+  - File search, Web search, Code interpreter 
 
-- It is to AI models what GitHub is to source code
-  - Explore, download models to run on local hardware
-  - Upload and share your own trained/fine-tuned models and datasets
-  - Create "Spaces" - web-based apps for accessing models
+## Let's Run the Campus Agent
 
-# Demo
-
-Exploring [Qwen/Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct){.external target="_blank"} on Hugging Face
-
-## Hugging Face Transformers
-
-![Source: https://huggingface.co/docs/transformers](./images/transformers.png)
-
-## Hugging Face Transformers
-
-- What is the Hugging Face Transformers Library?
-- Open-source Python library to provide easy access to using various types of pre-trained transformer models
-- Brings together all of the different formats under one interface
-   - Different models, vendors, types, chat templates
-   - Different implementations: PyTorch, TensorFlow, JAX
-- A few lines of code to download and run the model
+- We'll need to create an OpenAI developer account
+- Potentially add some credits to it
 
 # Hands-On
 
-TBD: In instruction-tuned.ipynb, explore swapping out Qwen-2.5 (base and instruct) for different models from HF
+Create a new developer account at [https://platform.openai.com](https://platform.openai.com){.external target="_blank"}
 
-# Accessing Closed Models
+Create a new API key at [https://platform.openai.com/settings/organization/api-keys](https://platform.openai.com/settings/organization/api-keys){.external target="_blank"}
 
-## Accessing Closed Models
+# Hands-On
 
-- Consumer Website / App
-  - e.g., ChatGPT website or AppStore App
-  - Limited free tier; monthly subscription for more usage
-- API Access
-  - OpenAI's API Platform; Create a developer account
-  - Credit card required
-  - Charged for tokens sent to the model and tokens returned from the model
-  - GPT 5.2 Chat = $1.75 per million tokens input; $14 per million tokens output
+Get the Campus Agent Notebook up and running (campus-agent.ipynb)
 
-## Accessing Closed Models
+Experiment with the prompts, agents, hand-offs
 
-- How much is going to cost?
-  - Token estimators (e.g., tiktoken from OpenAI)
-  - Or napkin math: 100 tokens ~= 75 English words
+# Multiple Agents
 
-## Accessing Closed Models
+## Why Multiple Agents?
 
-- Example
-  - Input from user = 75 words (100 tokens)
-  - Output from model = 1500 words (2000 tokens)
-  - Total cost = 100 input tokens + 2000 output tokens
-  - Total cost = $0.000175 + $0.028 = $0.028175
-- At scale
-  - 10,000 users / 1 request per month ~= $281.75/mo   
-  - 10,000 users / 1 request per day ~= $8452.50/mo
+- Context window limitations
+- Each agent can have a different system prompt (instructions)
+- Makes tool separation cleaner and more accurate
+- Each agent can have a different underlying model
+  - Specialized models (e.g., a vision encoder)
+  - Or to blend cost
 
-# Calling Models via APIs
+## Why Multiple Agents?
 
-## OpenAI Chat Completions API
+- Cost considerations are really important with agents
+  - Large number of tokens for reasoning
+  - Handoffs with multiple API calls
+  - Even more tokens with verbose tool calls
+- Mitigations
+  - Does every agent need full GPT / frontier model capability?
+  - Agents doing primarily function calling (e.g., file search) can be much smaller/cheaper
 
-- 2020: OpenAI launched GPT-3 API with a `/completions` endpoint.
-  - First major LLM API
-- 2022: ChatGPT launch; massive adoption
-- 2023 `/chat/completions` endpoint released, becomes the dominant interface
-- 2023-2024: Other providers use the same API format for their own models vs. inventing their own
-  - Build on the OpenAI developer ecosystem
-  - "OpenAI-compatible" became a selling point
+## Example of Multiple Agents
 
-## OpenAI Chat Completions API
+- Code generation
+  - Agents for 'architect', code writer, tester, debugger, etc.
+- Content generation
+  - Agent to create content, other agents to generate images, translate content, etc.
+- Travel booking
+  - Agent to book flights, hotels, cars, etc. for packages
 
-- Who uses the OpenAI Chat Completions API format?
-  - Anthropic (Claude API is very similar, with minor differences)
-  - OpenRouter, an inference provider for many models
-  - Open source tools: LiteLLM, LangChain
-  - Local serving: Ollama, vLLM, llama.cpp are all "OpenAI-compatible"
+## Patterns for Agents
 
-## Using the Chat Completions API
+- As you get deeper into building agents, patterns start to emerge
+  - Router (which is what we used in our demo) - hand off of tasks
+  - Orchestrator (using other agents as tools)
+  - Parallel agents (calling other agents in parallel and aggregating results)
 
-{{< embed notebooks/chat-completion-openai.ipynb#init echo=true >}}
+## Patterns for Agents
 
-## Using the Chat Completions API
+![Source: https://www.anthropic.com/engineering/building-effective-agents](./images/agent-patterns.png)
 
-{{< embed notebooks/chat-completion-openai.ipynb#request echo=true >}}
+# When Things Go Wrong
 
-## Using the Chat Completions API
+## When Things Go Wrong
 
-{{< embed notebooks/chat-completion-openai.ipynb#response echo=true >}}
-
-# Demo
-
-OpenAI Chat Completion API notebook
-
-## Chat History Management
-
-- Key Considerations
-  - Models don't hold any state
-  - API sends **full** conversation on every request and the model reads through the full conversation on every call
-  - The size of the conversation is known as the context
-  - The maximum size the model can process is referred to as the **context window**
-
-## Chat History Management
-
-- Context window sizes
-  - GPT-2 = 2048 tokens
-  - Today's nano models ~= 32k tokens
-  - Today's small models ~= 120k tokens
-  - Today's frontier models ~= 1M tokens
-- Large conversations can cause challenges
-  - They are expensive (you pay per token for whole conversation every time)
-  - Small models often forget early details in long conversation histories
-
-## Chat History Management
-
-- Mitigation Strategies
-  - Remove older messages from the history
-  - Implement sliding window across the conversation history
-  - Summarize older messages and rewrite the history
+- Agents can be difficult to debug
+  - Incorrect handoffs
+  - Infinite loops can be common
+  - Failed to call the right tool at the right time
   
-# Calling Other Models
+## When Things Go Wrong
 
-## Calling Other Models
-
-- We could just duplicate our notebook, change the URL to another provider (e.g., Claude, Google, etc.), but:
-  - A separate account with each provider
-  - A separate credit card with each provider
-  - A separate API key to use for each provider
-  - Duplicate notebooks for each provider
-- Wouldn't it be nice to have a single service (inference provider) that exposed lots of different models
-
-## Introducing OpenRouter
-
-- Introducing OpenRouter (https://openrouter.ai)
-  - A unified API to hundreds of AI models through a single endpoint
-  - (Using OpenAI's Chat Completion API)
-  - OpenAI, Claude, Gemini, Grok, Nova, Llama, DeepSeek, Qwen, and many others.
-  - Pay per API call, often same cost as the provider
-  - Newer APIs tend to be free for a short period
-
-## Using OpenRouter
-
-{{< embed notebooks/chat-completion-openrouter.ipynb#init echo=true >}}
-
-## Using OpenRouter
-
-{{< embed notebooks/chat-completion-openrouter.ipynb#request echo=true >}}
-
-## Using OpenRouter
-
-{{< embed notebooks/chat-completion-openrouter.ipynb#response echo=true >}}
+- OpenAI Agents SDK includes built-in tracing
+  - Actually enabled by default!
+- Comprehensive record of:
+  - generations
+  - tool calls
+  - handoffs
+  - guardrails
+  - custom events
 
 # Demo
 
-"Chat Completions with OpenRouter" notebook
+[Traces Dashboard](https://platform.openai.com/traces){.external target="_blank"}
 
-# Hands-On
+# Agent Memory
 
-Register for an OpenRouter account, create an API key, import into the "Chat Completions with OpenRouter" Notebook and experiment with different models
+## The Need for Memory
 
-# Token Streaming and Structured Outputs
+- Just like API calls, agents need the conversation/context every call
+- This can be challenging with agents working on long-running tasks
+  - And/or agents working on multiple threads with other agents
+- Short-term and long-term memory
 
-## Token Streaming
+## Short-term Memory
 
-- In our notebooks, responses can take a few seconds to be returned
-  - Not the best user experience, especially for consumer products
-- Need a way to support streaming of tokens as they are generated (a.k.a. "typewriter effect")
-  - Streaming added to Chat Completions API in early 2023
-  - Supported by other major vendors (Anthropic, Cohere, etc.)
-  - Now expected as a baseline feature
+- Used to store/retreive the current conversation thread
+- Built-in to most SDKs
+- In OpenAI Agents SDK called a `session`
 
-## How Does Token Streaming Work?
+## Short-term Memory
 
-- Uses SSE (Server-Sent Events)
-  - Unidirectional (server to client)
-  - Uses standard HTTP/1.1 or HTTP/2
-  - Server sends a response with a `text/event-stream` MIME type
-  - Client uses built-in `EventSource` API to open the connection, listen to messages, and handle events.
+{{< embed notebooks/memory.ipynb#create-session echo=true >}}
 
-## SSE Data Format
+## Short-term Memory
 
+{{< embed notebooks/memory.ipynb#conversation-stored echo=true >}}
+
+## Short-term Memory
+
+{{< embed notebooks/memory.ipynb#conversation-retrieved echo=true >}}
+
+## Short-term Memory
+
+{{< embed notebooks/memory.ipynb#without-session echo=true >}}
+
+# Demo
+
+Short-Term memory in OpenAI Agents SDK (memory.ipynb)
+
+## Long-term Memory
+
+- More challenging
+- You don't want to store/retrieve the entire conversation
+- Long-term memory types
+  - **Factual**: General facts (e.g., name, address, seating preferences)
+  - **Episodic**: Past conversations (e.g., user booked a trip to Paris)
+  - **Procedural**: Learnings (e.g., the best hotel site to book accommodation)
+
+## Implementing Long-term Memory
+
+- Lots of startup options!
+  - [Supermemory](https://supermemory.ai){.external target="_blank"}
+  - [Letta](https://www.letta.com){.external target="_blank"}
+  - [mem0](https://github.com/mem0ai/mem0){.external target="_blank"}
+  - ...and lots more
+
+## Implementing Long-term Memory (mem0)
+
+```python
+from mem0 import Memory
+memory = Memory()
+
+# Create new memories from the conversation
+messages.append({"role": "assistant", "content": assistant_response})
+memory.add(messages, user_id=user_id)
+
+# Retrieve relevant memories
+relevant_memories = memory.search(query=message, user_id=user_id, limit=3)
+# (append these to the system prompt)
 ```
-data: {"choices":[{"delta":{"content":"Hello"}}]}
 
-data: {"choices":[{"delta":{"content":" world"}}]}
-  
-data: [DONE]
-```
+## Implementing Long-term Memory
 
-Data sent as chunks, prefixed with `data:` and separated by double newlines
+- Or "roll your own"
+- Long-term memory types
+  - Factual, Episodic, Procedural
+- Create tools for **factual** storage
+  - e.g., a profile tool with set/get options
+- Use LLM to summarize short-term session conversations to store **episodic** and **procedural** learnings.
 
-## Implementing Token Streaming
+# Beyond Tool Calling
 
-{{< embed notebooks/token-streaming.ipynb#request echo=true outputs=false >}}
+## Beyond Tool Calling
 
-# Structured Output
+- Tool calling is super useful, but...
+  - You need to write the function(s) yourself
+  - And then expose them to OpenAI using the `@function_tool` method
+- What if there was a way to standardize this?
 
-## Structured Output
+## MCP (Model Context Protocol)
 
-- So far, the models have generated non-structured output (i.e., free-form text)
-- Sometimes, paragraph. Sometimes, numbered list.
-- But often, you need structure
-  - "Return your result in JSON format"
-  - "Give me the coordinates for Paris"
-  - "What's the temperature in Paris right now?"
+- Released by Anthropic in Nov 2024
+- Provides a standard interface for tools - akin to a USB standard for peripherals
+- Implementations are known as "MCP servers"
+  - A server exposes one or more tools (functions)
+  - Uses JSON-RPC 2.0 as underlying RPC protocol
+  - Servers can run remotely over HTTP (supports SSE)
+  - Or can be hosted locally and accessed via stdio
+  - Many servers hosted using Node.js
 
-## Structured Output
+## MCP (Model Context Protocol)
 
-- You can try to use the system prompt
-  - "Return the result in JSON only"
-- But... it doesn't always work
-  - Early/small models struggle with correct JSON formatting
-  - Even larger models make mistakes (e.g., missing closing brace)
-- Sometimes the models just forget!
-  - "RETURN THE RESULT IN JSON ONLY. NO OTHER TEXT!!!"
+![](./images/awesome-mcp.png){.lightbox}
 
-## Structured Outputs in OpenAI API
+## MCP (Model Context Protocol)
 
-- Nov 2023: OpenAI added JSON mode
-  - `response_format: {"type": "json_object"}`
-  - Guaranteed valid JSON, but didn't enforce schema
-  - Sometimes mixed up/missed fields
-- Aug 2024: **Structured Outputs** launched
-  - `response_format: {"type": "json_object", ...}`
-  - 100% reliability that output matches the your schema
+![](./images/open-meteo.png){.lightbox}
 
-## How Structured Outputs Work
+## MCP (Model Context Protocol)
 
-- Constrained Decoding
-  - When generating responses, the model normally samples from all possible next tokens
-  - With **constrained decoding**, the next token is **dynamically filtered** to only allow tokens that keep the output schema valid
-    - e.g., if schema requires an integer, string tokens are masked out from the probability distribution
-
-## How Structured Outputs Work
-
-- Runs on server (or in library) - not fine-tuning approach
-- Slightly slower token generation due to computational overhead
-- Technically, it's mathematically impossible to generate invalid output
-  - (Real world: I see ~1:7000 error rates with GPT-5.1 chat)
-
-## Implementing Structured Outputs
-
-{{< embed notebooks/structured-outputs.ipynb#model echo=true >}}
-
-## Implementing Structured Outputs
-
-{{< embed notebooks/structured-outputs.ipynb#request echo=true >}}
-
-## Implementing Structured Outputs
-
-{{< embed notebooks/structured-outputs.ipynb#display echo=true >}}
+![](./images/open-meteo-mcp-server.png){.lightbox}
 
 # Demo
 
-"Token Streaming" and "Structured Outputs" notebooks on Codetto
+MCP Model Inspector (`npx @modelcontextprotocol/inspector`)
 
-# Hands-On
+Command: `npx -y open-meteo-mcp-server`
 
-Investigate "Token Streaming" and "Structured Outputs" notebooks.
+# OpenAI Agents SDK and MCP
 
-Change the prompt and return a completely different schema. Bonus points for a nested schema!
+## OpenAI Agents SDK and MCP
 
-# Creating a Chat UI
+- MCP supported in OpenAI Agents SDK (as of Sep 2025)
+- Exposes `MCPServerStdio` and `MCPServerSse` to connect to local and remote servers
 
-## Creating a Chat UI
+## OpenAI Agents SDK and MCP
 
-- Up to now, we've been making requests and printing the responses
-- Good for learning concepts, but not a "product" that others can use
-- We want to build a UI that supports conversation threads, streaming, rich inputs/outputs, etc.
-- But we don't want to start from scratch!
+{{< embed notebooks/open-meteo-mcp.ipynb#list-available-tools echo=true >}}
 
-## Introducing Gradio
+## OpenAI Agents SDK and MCP
 
-![Source: https://www.gradio.app/](images/gradio-website.png)
+{{< embed notebooks/open-meteo-mcp.ipynb#simple-query echo=true >}}
 
-## What is Gradio?
+## Creating Your Own MCP Server
 
-- **Created in 2019:** Startup called Gradio developing demos for research/academia
-- **Acquired by Hugging Face in 2021:** became the standard interface for Hugging Face Spaces
-- **Now industry standard:** For ML demos - used by researchers, startups to showcase models without front-end expertise
+- Multiple SDKs on [https://modelcontextprotocol.io/docs/sdk](https://modelcontextprotocol.io/docs/sdk){.external target="_blank"}
+  - Python, TypeScript, Go, Rust, C#, and more
+- Very similar to tool calling
+  - Define your MCP server
+  - Annotate your functions with `@mcp.tool()`
+  - Add descriptions to the tool methods to help the LLM select which tool to call
 
-## What is Gradio?
+## Example: micro:bit MCP Server
 
-- Rapid UI creation with minimal code
-  - 5-10 lines of Python for an interactive interface. No HTML, CSS, JS required.
-- Rich input/output types
-  - Text, images, audio, video, files, dataframes, etc.
-- ML workflows
-  - Supports streaming, queues, flagging/feedback
-- Deployment flexibility
-  - Can run locally, create temporary public links, or embed in production apps
+![https://simonguest.com/p/microbit-mcp/](./images/microbit_mcp_sm.mp4){.lightbox}
 
-## Example 1: Basic Interface
+# Hands on
 
-{{< embed notebooks/gradio.ipynb#example-1 echo=true outputs=false >}}
+Explore the Open Meteo MCP server in open-meteo-mcp.ipynb
 
-## Example 2: Basic Chat Interface
+# Hugging Face Spaces
 
-{{< embed notebooks/gradio.ipynb#example-2 echo=true outputs=false >}}
+## Hugging Face Spaces
 
-## Example 3: Streaming Chat Interface
+- We've been using Gradio, but hosting via notebooks isn't ideal
+  - Even with `share=True` you have to keep the notebook running
+- Wouldn't it be nice if we could easily host our Gradio app?
 
-{{< embed notebooks/gradio.ipynb#example-3 echo=true outputs=false >}}
+## Hugging Face Spaces
 
-## Setting up Gradio
+![](./images/hf-spaces.png){.lightbox}
 
-- Gradio doesn't work well in notebooks, so need to run it locally
-- To do this, we need to install and setup Python (we'll use `uv`)
-- And provide an API key from OpenRouter (using a `.env` file)
+## Hugging Face Spaces
 
-## Installing UV
-
-- An extremely fast Python package and project manager, written in Rust.
-- Mac/Linux:
-  - `curl -LsSf https://astral.sh/uv/install.sh | sh`
-- Windows: 
-  - `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
-
-## .env Files
-
-- Standard way of providing environment variables in code
-- .env file
-  - Format: `MY_SECRET=12345abc`
-- Use `dotenv` Python library to read the `.env` file
-- Never, ever, check in .env files to source control
-  - Always exclude with `.gitignore`
+- Free cloud hosting for ML demos and applications
+  - Supports Gradio, Streamlit, and static HTML/JS
+- For Gradio, either upload a `main.py` or a Docker configuration file
+- Hugging Face handles resource allocation
+  - Sleeps the space if it's inactive
+  - Integrates with the queuing mechanism of Gradio to batch requests
+  - Supports multiple GPU types (if signed up for Pro account)
 
 # Demo
 
-Gradio 6.33 Demos
+Hosting the DigiPen campus agent on Hugging Face Spaces
 
-# Hands-On
-
-Install UV, download the source in modules/02/code/gradio-demos, and create your .env file
-
-Run the three demos
-
-Try enabling `share=True` and sharing with others.
+https://github.com/simonguest/CS-394/tree/main/src/03/code/hf-space
 
 # Looking Ahead
 
 ## Looking Ahead
 
-- [This week's assignment!](https://simonguest.github.io/CS-394/src/02/assignment.html){.external target="_blank"}
-- Explore AI Agents
-- Create agents, building upon our knowledge of Gradio
-- Give the agent documents and tools to perform functions beyond what an LLM can do
+- [This week's assignment!](){.external target="_blank"}
+- TBD
 
 # References
 

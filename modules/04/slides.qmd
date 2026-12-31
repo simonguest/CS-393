@@ -1,0 +1,211 @@
+---
+title: "Module 4: Using Coding Agents Effectively"
+format:
+  revealjs:
+    slide-number: true
+    incremental: true
+    center-title-slide: true
+    theme: default
+logo: ../../theme/logos/DigiPen_RGB_Red.png
+bibliography: references.bib
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #ba1127 0%,  #850022 20%, #000000 100%)"
+  data-background-image: "../../theme/logos/DigiPen_Dragon_Shield_RGB_Black.png"
+  data-background-opacity: "0.3"
+---
+
+## Recap
+
+- TBD
+
+## Lesson Objectives
+
+- TBD
+
+## "Vibe coding"
+
+- Coined by AI researcher Andrej Karpathy in early 2025
+- *"fully gives into the vibes"*
+- Focuses on the creative direction and outcomes vs. the individual lines of syntax
+
+## "Vibe coding"
+
+- Can be tempting:
+  - Create an issue in GitHub, send a coding agent to work on it, monitor it from your mobile phone
+  - **But,** you lose control of the architecture
+  - *"Don't let AI build faster than you are capable of understanding"*
+    - https://blog.ploeh.dk/2026/09/16/on-learning-programming-in-an-age-of-llms/
+  - Analogy to the Winchester Mystery House
+
+## "Vibe coding"
+
+![](./images/winchester.png){.lightbox fig-align="center" width="800px"}
+
+## Agents as "power tools"
+
+- I prefer "power tool" approach:
+  - Own the architecture / frame out the house
+  - Carefully hand-build / build the frame
+  - Then use AI to fill in the details for each room
+
+## Agents as "power tools"
+
+![](./images/house_frame.png){.lightbox fig-align="center"}
+
+## Agents as "power tools"
+
+- Mapping this to Claude Code
+  - `CLAUDE.md` should describe the architecture of the system (analogy: house frame)
+  - `SKILL.md` should describe each area that Claude can contribute to (analogy: working on each room)
+
+## Introducing my lifecycle
+
+- I've been writing software for 25+ years
+- Shipped multiple products at Microsoft, IBM, SAP, Amazon, Code.org, and others
+- Today, Claude is writing close to 100% of my code
+  - In many ways, that's really scary!
+- Many professional developers are still working out the best way to work with coding agents
+  - I've found the following lifecycle works (for me)
+
+## Introducing my lifecycle
+
+- **Plan** - plan a feature
+- **Act** - build the feature
+- **Test** - test the feature
+- **Abort** - abort the session if needed
+- **Review** - carefully review what changed
+- **Commit** - commit to source control
+- **Clear** - clear the current conversation
+
+## Introducing my lifecycle
+
+- **Plan**
+  - Start by writing the specification for the feature
+  - Separate mark down file, descriptive, bullet points help
+  - Ask the agent to validate/question the approach
+  - *"What questions and/or clarifications do you have?"*
+  - Push back on things that seem incorrect
+
+## Introducing my lifecycle
+
+![](images/specification.png){.lightbox fig-align="center" width="500px"}
+
+## Introducing my lifecycle
+
+- **Act**
+  - Once happy with the specification, ask Claude to implement
+  - Watch carefully for file changes/updates
+  - Correct approach mid-stream
+  - *"One minute - I think there's a 3rd party library for that..."*
+
+## Introducing my lifecycle
+
+- **Test**
+  - Test the feature locally / manually
+  - Build a complete test suite - I would recommend Playwright
+  - (Agents are really good at writing tests)
+  - Have the agent run it's own tests after the feature (you can specify this into the `CLAUDE.md` file)
+
+# Demo
+
+Test suite example
+
+## Introducing my lifecycle
+
+- **Abort**
+  - Sometimes, things don't work as expected!
+  - It can be challenging to fix before exhausting the context window
+  - And often coding agents will "spin out of control"
+  - `git stash`, clear context (new session), update the feature spec, and restart
+
+## Introducing my lifecycle
+
+- **Review**
+  - What did the agent generate?
+  - Are the tests well written / did it run the test suite?
+  - Does `CLAUDE.md` need to be updated? Any new skills to create from this feature?
+  - Auto-compact if approaching ~100K (hard limit at 150K)
+
+## Introducing my lifecycle
+
+- **Commit**
+  - I choose what to commit and when!
+  - (I give access to the `git` command line for history access, but forbid the agent permission to commit on my behalf)
+
+## Introducing my lifecycle
+
+- **Clear**
+  - Once `CLAUDE.md` and feature is committed, clear context (`/new` in Claude Code)
+  - Analogy: 50 First Dates movie
+
+## Introducing my lifecycle
+
+![](images/fifty-first-dates.jpg){.lightbox fig-align="center" width="400px"}
+
+## Other ways of using agents
+
+- Ask for general guidance on an existing repo/architecture
+- Writing tests for an existing repo (especially if you don't have any)
+- Repetitive tasks that you need to do manually (e.g., image background generation)
+- Configuration / infrastructure files (e.g., .gitignore)
+- Synthetic data generation (e.g., sample json files)
+
+## Coding agents anti-patterns
+
+- Doing too much 
+  - e.g., "I've created a README.md file for you"
+- Wanting too much access
+  - e.g., gating on tool usage / token cost / shutting down my dev server
+- Fragile tests
+  - e.g., creating tests that used production data which changed
+- CSS
+  - Much better now, but often CSS overhangs and misalignment
+
+# Looking Ahead
+
+## Looking Ahead
+
+- [This week's assignment!](){.external target="_blank"}
+- TBD
+
+# References
+
+## References
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+
+.reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: 'Inter', sans-serif;
+}
+
+.reveal .slides > section > h1,
+.reveal .slides > section > h2,
+.reveal .slides > section > section > h1,
+.reveal .slides > section > section > h2 {
+  color: #ba1127;
+}
+                                                                        
+.slide-background.blurred .slide-background-content {
+  filter: blur(8px);
+}
+.slide-background.darken .slide-background-content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+#title-slide h1, #title-slide h2, #title-slide p, #title-slide .author,
+#title-slide .quarto-title-author-name, #title-slide .quarto-title-authors {
+  color: white !important;
+}
+.justify {
+  text-align: center;
+}
+.white, .white h1, .white h2, .white h3, .white p, .white li {
+  color: white !important;
+}
+.red, .red h1, .red h2, .red h3, .red p, .red li {
+  color:  #8B0000 !important;
+}
+</style>
